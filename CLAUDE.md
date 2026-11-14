@@ -87,3 +87,5 @@ your repo.
 criterion list in it, you own the `passed` flags and the notes, and a sync keeps your
 side. Everything else — including the docs above — is yours to change.
 <!-- COLABERRY:END -->
+
+Follow the naming, formatting, best-practice and documentation standards in `docs/project-standards.md`.
