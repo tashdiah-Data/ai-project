@@ -1504,10 +1504,16 @@
           "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "index.html",
+        "tests/governance.test.mjs",
+        ".colaberry/progress.json"
+      ],
+      "tests_added": [
+        "tests/governance.test.mjs"
+      ],
+      "notes": "Governance panel: tool-request rows now come from toolRequestCells() (index.html, <governance-pure> block), which reads the grant state only from agent.tools_granted and shows the rule \"Filing a tool request grants nothing\" above the table. 8 tests in tests/governance.test.mjs pass (node --test tests/governance.test.mjs), including approved-but-not-granted and malformed-request cases. Criterion 5 stays false: governance.requests in .colaberry/agent-domain.json is still empty, so the page has not yet shown a real tool request; the fixture tests are not counted as evidence.",
+      "updated_at": "2026-12-01T17:49:58.290Z",
       "verification": {
         "state": "submitted",
         "criteria_passed": 5,

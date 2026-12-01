@@ -314,28 +314,55 @@ function renderBehaviour(d) {
 }
 
 // ---- 5. Governance ----
+// <governance-pure> Pure functions, no DOM. tests/governance.test.mjs loads this block by these markers.
+const isToolRequest = (x) => /tool/i.test(String((x && (x.type || x.kind || x.request_type)) || ''));
+const TOOL_REQUEST_RULE = 'Filing a tool request grants nothing, and neither does its status. ' +
+  'A tool counts as granted only when agent.tools_granted lists it.';
+// One tool request as plain text cells. Whether the tool is granted is read from
+// agent.tools_granted, never inferred from the request or its status.
+function toolRequestCells(x, toolsGranted) {
+  const tool = x.tool_name || x.tool || null;
+  const listed = tool !== null && Array.isArray(toolsGranted) && toolsGranted.includes(tool);
+  return {
+    what: String(tool || x.title || x.summary || x.id || 'not recorded'),
+    status: x.status == null ? 'not recorded' : String(x.status),
+    proposed_by: String(x.proposed_by || x.requested_by || 'not recorded'),
+    decided_by: x.decided_by ? String(x.decided_by) : 'nobody has decided',
+    decided_at: x.decided_at ? String(x.decided_at) : 'nobody has decided',
+    in_tools_granted: tool === null
+      ? 'cannot tell: the request names no tool'
+      : listed ? 'yes: agent.tools_granted lists ' + tool : 'no: agent.tools_granted does not list ' + tool,
+  };
+}
+// </governance-pure>
+
 function renderGovernance(d) {
   const g = d.governance;
   if (!g) { fill('p5', notAvailable('governance', 'governance is not in ' + AGENT_FILE + '.'), h('p', { class: 'src' }, endpoint(d, 'governance'))); return; }
   const reqs = Array.isArray(g.requests) ? g.requests : [];
-  const isTool = (x) => /tool/i.test(String(x.type || x.kind || x.request_type || ''));
-  const table = (title, list) => [h('h3', {}, title), list.length === 0
-    ? h('p', {}, 'None filed.')
-    : h('div', { class: 'scroll' }, h('table', {},
-        h('thead', {}, h('tr', {}, ['What', 'status', 'proposed by', 'decided by', 'decided at'].map((t) => h('th', {}, t)))),
-        h('tbody', {}, list.map((x) => h('tr', {},
-          h('td', {}, val(x.title || x.summary || x.tool_name || x.tool || x.id)),
-          h('td', {}, val(x.status)),
-          h('td', {}, val(x.proposed_by || x.requested_by)),
-          h('td', {}, x.decided_by ? String(x.decided_by) : absent('nobody has decided')),
-          h('td', {}, x.decided_at ? String(x.decided_at) : absent('nobody has decided')))))))];
+  const toolsGranted = d.agent && Array.isArray(d.agent.tools_granted) ? d.agent.tools_granted : [];
+  const grid = (cols, rows) => h('div', { class: 'scroll' }, h('table', {},
+    h('thead', {}, h('tr', {}, cols.map((t) => h('th', {}, t)))),
+    h('tbody', {}, rows.map((cells) => h('tr', {}, cells.map((c) => h('td', {}, c)))))));
+  const changeTable = (list) => [h('h3', {}, 'Change requests'), list.length === 0 ? h('p', {}, 'None filed.')
+    : grid(['What', 'status', 'proposed by', 'decided by', 'decided at'], list.map((x) => [
+        val(x.title || x.summary || x.id), val(x.status), val(x.proposed_by || x.requested_by),
+        x.decided_by ? String(x.decided_by) : absent('nobody has decided'),
+        x.decided_at ? String(x.decided_at) : absent('nobody has decided')]))];
+  const toolTable = (list) => [h('h3', {}, 'Tool requests'),
+    h('p', {}, h('strong', {}, TOOL_REQUEST_RULE), ' Today that list has ' + toolsGranted.length + ' entries.'),
+    list.length === 0 ? h('p', {}, 'None filed.')
+    : grid(['Tool', 'request status', 'proposed by', 'decided by', 'decided at', 'in agent.tools_granted?'], list.map((x) => {
+        const c = toolRequestCells(x, toolsGranted);
+        return [c.what, c.status, c.proposed_by, c.decided_by, c.decided_at, c.in_tools_granted];
+      }))];
   fill('p5',
     h('div', { class: 'warn' }, h('strong', {}, 'From the file: '), val(g.disclosure)),
     reqs.length === 0
-      ? h('p', {}, h('strong', {}, 'No change requests or tool requests have been filed.'), ' Nothing is waiting on a human, and nothing has been granted.')
-      : [table('Change requests', reqs.filter((x) => !isTool(x))), table('Tool requests', reqs.filter(isTool))],
+      ? h('p', {}, h('strong', {}, 'No change requests or tool requests have been filed.'), ' Nothing is waiting on a human. ' + TOOL_REQUEST_RULE + ' Today that list has ' + toolsGranted.length + ' entries.')
+      : [changeTable(reqs.filter((x) => !isToolRequest(x))), toolTable(reqs.filter(isToolRequest))],
     h('p', {}, 'governance.pending = ' + val(g.pending)),
-    src(AGENT_FILE + ' → governance.requests', 'governance.pending', 'governance.disclosure'),
+    src(AGENT_FILE + ' → governance.requests', 'governance.pending', 'governance.disclosure', 'agent.tools_granted'),
     h('p', { class: 'src' }, endpoint(d, 'governance')));
 }
 
