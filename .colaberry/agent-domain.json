@@ -2005,18 +2005,71 @@
   },
   "candidates": {
     "known": true,
-    "reason": "No candidates have been put on the list yet for internship. An empty list means nobody has proposed anything, not that nothing qualifies.",
+    "reason": "4 candidates across 1 domain you own.",
     "scoped_to_domains": [
       "internship"
     ],
     "summary": {
-      "candidates": 0,
-      "yours_to_move": 0,
+      "candidates": 4,
+      "yours_to_move": 4,
       "waiting_on_the_owner": 0,
       "finished": 0,
       "cleared_the_gate": 0
     },
-    "candidates": []
+    "candidates": [
+      {
+        "id": "201547ef-ad00-4772-a25f-6efb485147c4",
+        "domain_key": "internship",
+        "title": "AI voice interview with dual consent, transcript capture and answer extraction",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"AI voice interview with dual consent, transcript capture and answer extraction\" past the front door and record what the app already does about it, in artifacts/capability/ai-voice-interview-with-dual-consent-transcript-capture-and-/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/ai-voice-interview-with-dual-consent-transcript-capture-and-/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "e35bb36e-55c9-4d97-abfa-0ea306773ae8",
+        "domain_key": "internship",
+        "title": "Deterministic eligibility and commitment requirement checks",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Deterministic eligibility and commitment requirement checks\" past the front door and record what the app already does about it, in artifacts/capability/deterministic-eligibility-and-commitment-requirement-checks/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/deterministic-eligibility-and-commitment-requirement-checks/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "04390b0c-cec0-4214-bda2-729933a102a6",
+        "domain_key": "internship",
+        "title": "Internship readiness assessment for the reviewer",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Internship readiness assessment for the reviewer\" past the front door and record what the app already does about it, in artifacts/capability/internship-readiness-assessment-for-the-reviewer/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/internship-readiness-assessment-for-the-reviewer/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "26d9bde7-e5f3-42fa-a88e-19ae6a75190e",
+        "domain_key": "internship",
+        "title": "Two-channel structured interview over one versioned question bank",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Two-channel structured interview over one versioned question bank\" past the front door and record what the app already does about it, in artifacts/capability/two-channel-structured-interview-over-one-versioned-question/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/two-channel-structured-interview-over-one-versioned-question/00-chosen.md",
+        "proven_by_hand_at": null
+      }
+    ]
   },
   "owed_by_product": {
     "known": true,
